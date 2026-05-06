@@ -72,7 +72,7 @@
     color: black;
     padding: 6px 25px;
     font-size: 25px;
-    font-family: 'Bourrasque Test', monospace;
+    font-family: 'Helvetica-Narrow', 'Helvetica', monospace;
   }
 
   button.depressed {
@@ -87,14 +87,15 @@
     width: 100%;
   }
 
-  #rectimer {
+  #logo {
     position: absolute;
     right: 1.2rem;
     bottom: 1.4rem;
-    color: #78909C40;
+    color: #475962;/*#78909C40;*/
     font-family: 'Pavement';
     font-size: 8.5rem;
     user-select: none;
+    z-index: -1;
   }
 
 </style>
@@ -142,7 +143,7 @@
       <button id="btn_toggle" onclick="toggleMarquee()">Tape Stop</button>
       <button id="btn_reset" onclick="resetMarquee()">Reset</button>
       <button id="btn_bake" onclick="bakeMarquee()">Bake</button>
-      <span id="rectimer">le galleria di gifs</span>
+      <span id="logo">le galleria di gifs</span>
     </footer>
 
     <script>
