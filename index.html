@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>le galleria di gifs</title>
+<style>
+  .marquee {
+    --gap: 12px;
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+  }
+
+  .marquee__content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    min-width: 100%;
+    gap: var(--gap);
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+
+  }
+
+  .marquee__content.ok {
+    animation: scroll 20s linear infinite;
+    animation-play-state: running;
+  }
+
+  img {
+    object-fit: cover;
+    width: 400px;
+    height: 300px;
+  }
+
+  li {
+    list-style-type: none;
+  }
+
+  ul {
+    padding: 0;
+  }
+
+  img.fill {
+    object-fit: fill
+  }
+
+  .pause > * {
+    animation-play-state: paused !important;
+  }
+
+  body {
+    background-color: #37474f;
+    /*margin: 0;*/
+    height: 100%; 
+    overflow: hidden
+  }
+
+  button {
+    border-style: outset;
+    /*background-color: white;*/
+    color: black;
+    padding: 6px 25px;
+    font-size: 25px;
+    font-family: 'Bourrasque Test', monospace;
+  }
+
+  button.depressed {
+    border-style: inset;
+    background-color: #454545;
+    color: white;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 1rem;
+    width: 100%;
+  }
+
+  #rectimer {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.4rem;
+    color: #78909C40;
+    font-family: 'Pavement';
+    font-size: 8.5rem;
+    user-select: none;
+  }
+
+</style>
+  </head>
+  <body>
+    <div class="marquee">
+      <ul class="marquee__content ok"> 
+        <li><img src="noircafe.gif"></li>
+        <li><img src="pi.png"></li>
+        <li><img src="granary.jpg" style="object-position: -30px 0px"></li>
+        <li><img src="kernel.png"></li>
+        <li><img src="triple.jpg" style="object-position: 0px 0px"></li>
+      </ul>
+
+      <ul class="marquee__content ok" aria-hidden="true">
+        <li><img src="noircafe.gif"></li>
+        <li><img src="pi.png"></li>
+        <li><img src="granary.jpg" style="object-position: -30px 0px"></li>
+        <li><img src="kernel.png"></li>
+        <li><img src="triple.jpg" style="object-position: 0px 0px"></li>
+      </ul>
+    </div>
+
+
+    <div class="marquee" style="position: relative; top: -28px">
+      <ul class="marquee__content ok">
+        <li><img src="okeefe.png"></li>
+        <li><img src="delivery.png"></li>
+        <li><img src="sunday.jpg" class="fill"></li>
+        <li><img src="17776.png"></li>
+        <li><img src="nsmb2.jpg" class="fill"></li>
+      </ul>
+
+      <ul class="marquee__content ok" aria-hidden="true">
+        <li><img src="okeefe.png"></li>
+        <li><img src="delivery.png"></li>
+        <li><img src="sunday.jpg" class="fill"></li>
+        <li><img src="17776.png"></li>
+        <li><img src="nsmb2.jpg" class="fill"></li>
+        
+      </ul>
+    </div>
+
+    <footer>
+      <button id="btn_toggle" onclick="toggleMarquee()">Tape Stop</button>
+      <button id="btn_reset" onclick="resetMarquee()">Reset</button>
+      <button id="btn_bake" onclick="bakeMarquee()">Bake</button>
+      <span id="rectimer">le galleria di gifs</span>
+    </footer>
+
+    <script>
+      var btn_t = document.getElementById("btn_toggle");
+      var btn_b = document.getElementById("btn_bake");
+      var sfxCassette = new Audio('cassette.mp3');
+     
+      function toggleMarquee() {
+        btn_t.classList.toggle("depressed");
+        let isDepress = btn_t.classList.contains("depressed");
+
+        document.querySelectorAll('.ok').forEach(function(mq) {
+          mq.style.animationPlayState = (isDepress ? 'paused' : 'running');
+        });
+
+        sfxCassette.play();
+      }
+
+      function resetMarquee() {
+        let isDepress = btn_t.classList.contains("depressed");
+
+        document.querySelectorAll('.marquee__content').forEach(function(mq) {
+          mq.style.animation = 'none';
+          mq.offsetHeight;
+          mq.style.animation = null;
+          mq.style.animationPlayState = (isDepress ? 'paused' : 'running'); // weird bug where loses style??
+        });
+
+        sfxCassette.play();
+      }
+
+      function bakeMarquee() { // fancy speak for "make it just run once! so I can record it to loop lol"
+        btn_b.classList.toggle("depressed");
+        let isDepress = btn_b.classList.contains("depressed");
+
+        document.querySelectorAll('.marquee__content').forEach(function(mq) {
+          mq.style.animationIterationCount = (isDepress ? '1' : 'infinite');
+        });
+
+        sfxCassette.play();
+      }
+    </script>
+  </body>
+</html>
